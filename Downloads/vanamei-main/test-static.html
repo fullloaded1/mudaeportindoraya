@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Language Toggle - Static HTML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.min.css" rel="stylesheet">
+    <style>
+        .flag-active {
+            opacity: 1 !important;
+            filter: none !important;
+            transform: scale(1.05);
+        }
+        
+        .flag-inactive {
+            opacity: 0.5 !important;
+            filter: grayscale(50%) !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8">Test Language Toggle System</h1>
+        
+        <!-- Language Toggle -->
+        <div class="flex justify-center mb-8">
+            <div class="flex items-center space-x-2 px-4 py-2 bg-white rounded-full border border-gray-200 shadow-lg">
+                <span id="flag-indonesia" onclick="toggleLanguage()" class="flag-active text-2xl cursor-pointer hover:scale-110 transition-transform duration-200">🇮🇩</span>
+                <div class="w-px h-4 bg-gray-300"></div>
+                <span id="flag-english" onclick="toggleLanguage()" class="flag-inactive text-2xl cursor-pointer hover:scale-110 transition-transform duration-200">🇺🇸</span>
+            </div>
+        </div>
+        
+        <!-- Test Content -->
+        <div class="bg-white rounded-lg shadow-lg p-6 space-y-6">
+            <div>
+                <h2 id="test-title" class="text-2xl font-bold text-blue-600 mb-2">Judul Test</h2>
+                <p id="test-description" class="text-gray-700">Ini adalah deskripsi test dalam bahasa Indonesia.</p>
+            </div>
+            
+            <div>
+                <h3 id="test-subtitle" class="text-xl font-semibold text-green-600 mb-2">Sub Judul</h3>
+                <p id="test-content" class="text-gray-600">Konten test untuk memverifikasi sistem pergantian bahasa.</p>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 id="test-feature" class="font-semibold text-purple-600 mb-2">Fitur Test</h4>
+                <p id="test-feature-desc" class="text-sm text-gray-600">Deskripsi fitur test untuk memastikan semua elemen berubah.</p>
+            </div>
+        </div>
+        
+        <!-- Status Display -->
+        <div class="mt-8 bg-blue-50 p-4 rounded-lg">
+            <h3 class="font-semibold text-blue-800 mb-2">Status Sistem:</h3>
+            <div id="status-display" class="text-sm text-blue-700">
+                <p>✅ Sistem Static HTML aktif</p>
+                <p>✅ Language toggle system loaded</p>
+                <p>🌍 Current language: <span id="current-lang">Indonesian</span></p>
+                <p>📝 Elements updated: <span id="update-count">0</span></p>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="mt-8 bg-yellow-50 p-4 rounded-lg">
+            <h3 class="font-semibold text-yellow-800 mb-2">Cara Test:</h3>
+            <ol class="text-sm text-yellow-700 space-y-1">
+                <li>1. Klik flag 🇮🇩 atau 🇺🇸 di atas</li>
+                <li>2. Lihat perubahan pada semua teks</li>
+                <li>3. Perhatikan status di bawah</li>
+                <li>4. Test berulang kali untuk memastikan konsistensi</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Language Toggle Script -->
+    <script src="language-toggle.js"></script>
+    
+    <script>
+        // Test-specific translations
+        const testTranslations = {
+            id: {
+                'test-title': 'Judul Test',
+                'test-description': 'Ini adalah deskripsi test dalam bahasa Indonesia.',
+                'test-subtitle': 'Sub Judul',
+                'test-content': 'Konten test untuk memverifikasi sistem pergantian bahasa.',
+                'test-feature': 'Fitur Test',
+                'test-feature-desc': 'Deskripsi fitur test untuk memastikan semua elemen berubah.'
+            },
+            en: {
+                'test-title': 'Test Title',
+                'test-description': 'This is a test description in English.',
+                'test-subtitle': 'Sub Title',
+                'test-content': 'Test content to verify the language switching system.',
+                'test-feature': 'Test Feature',
+                'test-feature-desc': 'Feature description to ensure all elements change.'
+            }
+        };
+        
+        // Override the updateAllContent function for test
+        const originalUpdateAllContent = window.updateAllContent;
+        window.updateAllContent = function() {
+            // Call original function
+            if (originalUpdateAllContent) {
+                originalUpdateAllContent();
+            }
+            
+            // Update test-specific elements
+            const currentLang = localStorage.getItem('language') || 'id';
+            const translations = testTranslations[currentLang];
+            
+            let testUpdateCount = 0;
+            
+            // Update test elements
+            const testElements = [
+                { id: 'test-title', key: 'test-title' },
+                { id: 'test-description', key: 'test-description' },
+                { id: 'test-subtitle', key: 'test-subtitle' },
+                { id: 'test-content', key: 'test-content' },
+                { id: 'test-feature', key: 'test-feature' },
+                { id: 'test-feature-desc', key: 'test-feature-desc' }
+            ];
+            
+            testElements.forEach(({ id, key }) => {
+                const element = document.getElementById(id);
+                if (element && translations[key]) {
+                    element.textContent = translations[key];
+                    testUpdateCount++;
+                }
+            });
+            
+            // Update status display
+            const currentLangDisplay = document.getElementById('current-lang');
+            const updateCountDisplay = document.getElementById('update-count');
+            
+            if (currentLangDisplay) {
+                currentLangDisplay.textContent = currentLang === 'id' ? 'Indonesian' : 'English';
+            }
+            if (updateCountDisplay) {
+                updateCountDisplay.textContent = testUpdateCount;
+            }
+        };
+        
+        // Initialize test
+        document.addEventListener('DOMContentLoaded', function() {
+            window.updateAllContent();
+        });
+    </script>
+</body>
+</html>

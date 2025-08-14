@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Toggle Test</title>
+</head>
+<body>
+    <h1 id="test-title">Test Title</h1>
+    <p id="test-description">Test Description</p>
+    
+    <button onclick="toggleLanguage()">Toggle Language (ID ↔ EN)</button>
+    
+    <script src="language-toggle.js"></script>
+    <script>
+        // Test function to update test elements
+        function updateTestElements() {
+            const title = document.getElementById('test-title');
+            const description = document.getElementById('test-description');
+            
+            if (currentLanguage === 'id') {
+                title.textContent = 'Judul Test';
+                description.textContent = 'Deskripsi Test';
+            } else {
+                title.textContent = 'Test Title';
+                description.textContent = 'Test Description';
+            }
+        }
+        
+        // Override the updateLanguage function for testing
+        const originalUpdateLanguage = updateLanguage;
+        updateLanguage = function() {
+            originalUpdateLanguage();
+            updateTestElements();
+        };
+        
+        // Initialize
+        updateTestElements();
+    </script>
+</body>
+</html> 
